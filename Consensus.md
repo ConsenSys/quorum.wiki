@@ -64,7 +64,7 @@ Within a Period:
 6. `Maker` Node reaches its timeout, determines if the  minimum number of votes have been received for the previous block, and then the block creation - > validation -> consensus process is repeated.  
 
 ### A Note on Consensus on Private Transactions
-Whilst consensus on private state is implicit through a combination of provably synchronized contract inputs (global Transaction Hash validation check), a provably deterministic EVM (public state validation check), and provable chain synchronization (new blocks only added to the canonical chain), private state consensus can be further validated via a new rpc command, 'storageRoot'. This command returns the private state root hash of a contract account at a given height, which can then be validated against a counterparty's `storageRoot` result off-chain or at the application layer.
+Whilst consensus on private state is implicit through a combination of provably synchronized contract inputs (global Transaction Hash validation check), a provably deterministic EVM (public state validation check), and provable chain synchronization (new blocks only added to the canonical chain), private state consensus can be further validated via a new rpc command, `storageRoot`. This command returns the private state root hash of a contract account at a given height, which can then be validated against a counterparty's `storageRoot` result off-chain or at the application layer.
 
 ## Quorum Block Structure
 Quorum blocks include: 
