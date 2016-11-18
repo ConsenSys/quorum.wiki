@@ -4,7 +4,7 @@ Quorum introduces a new consensus mechanism dubbed QuorumChain; a time-based, vo
 * Ethereum Transactions to propagate `votes` through the network 
 * Ethereum's signature validation to validate signatures received from `Maker` and `Voter` nodes
 
-Nodes within a Quorum network can be given the `Voter` role which allows them to `vote` on which block should be the canonical head at a particular height. The block with the most votes is considered the canonical head of the chain. A block is only considered valid once a given threshold of `votes` has been received from valid `Voters`.
+Nodes within a Quorum network can be given the `Voter` role which allows them to `vote` on which block should be the canonical head at a particular height. The most recent block with the most votes is considered the canonical head of the chain. A block is only considered valid once a given threshold of `votes` has been received from valid `Voters`.
 
 Block creation is only allowed by nodes that have been given the `Maker` role. A node with this role can create a block and sign it by setting their signature in the `ExtraData` field of the block. On block import, as part of the block header validation, nodes verify that the block was signed by one of the nodes that have the `Maker` role by looking up the signer's address in the list of valid `Makers` in the voting contract.
 
