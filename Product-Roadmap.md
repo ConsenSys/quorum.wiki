@@ -13,6 +13,9 @@
 * Safer 'deadlock management' when Vote Threshold is not met (currently Maker Node can break deadlock by re-voting)
 * Limitations on the number of votes a Voter or Organisation can make  
 
+####Performance
+* Parallel Transaction processing
+
 ## Medium Term
 ####Consensus
 * Pluggable consensus
