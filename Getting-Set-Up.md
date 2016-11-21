@@ -12,7 +12,9 @@ cd quorum
 make all
 ```
 
-Binaries are placed within `$REPO_ROOT/build/bin` which needs to be added to your PATH, e.g. in /usr/local/bin.
+Binaries are placed in `$REPO_ROOT/build/bin`. Put that folder in your PATH to make `geth` and `bootnode` easily invokable, or copy those binaries to a folder already in PATH, e.g. `/usr/local/bin`.
+
+An easy way to supplement PATH is to add `PATH=$PATH:/path/to/repository/build/bin` to your `~/.bashrc` or `~/.bash_aliases` file.
 
 Run the tests:
 
@@ -21,4 +23,4 @@ make test
 ```
 
 ## Installing Constellation
-Grab a package for your platform [here](https://github.com/jpmorganchase/constellation/releases), and place the extracted binaries somewhere in PATH, e.g. /usr/local/bin.
+Grab a package for your platform [here](https://github.com/jpmorganchase/constellation/releases), and place the extracted binaries somewhere in PATH, e.g. `/usr/local/bin`.
