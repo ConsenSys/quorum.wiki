@@ -38,7 +38,7 @@ Multiple Nodes on a Quorum network can be configured as `Maker` Nodes, however t
 
 The timeout duration randomly falls within a `min` and `max` time (in seconds) that are defined in the `BlockMakerStrategy` and that can be set at Node start up via the CLI flags `--minblocktime` and `--maxblocktime`.  If these are not explicitly set at startup then default values will be used.
 
-When creating a block of pending Transactions (i.e. a `Pending Block`), the `Maker` will first process the `vote` Transactions that `Voter` Nodes had cast for the `Pending Block`'s parent block (see **Block Voting** below).  If that parent block has not yet received enough `votes` then block creation will be aborted.
+After a block is successfuly imported as chain head a new pending block is prepared based on top of the block. All processable transactions are selected and applied to the pending state in the new block. If the node is configured with the `Maker` role and is ordered to create a block it will count the votes and selects the parent block. If this block differs from the current local head the block creation fails. If the block was build on top of the correct block the new block is inserted into the block chain and broadcasted to other nodes.
 
 Note: in the current implementation, in order to avoid chain-halting due to limited online `Voter` Nodes, the `Maker` node will cast `votes` (if it is configured to be a `Voter`) for the parent block in order to meet the `voteThreshold` and allow the chain to progress. This naturally has control implications and should be managed by ensuring `Voter` Nodes meet their obligations to the network by remaining up.
 
