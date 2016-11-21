@@ -57,10 +57,10 @@ Within a Period:
 3. `Voter` Nodes validate the block.  This includes:
  4. Calling the `BlockVoting` contract to check whether the `Maker` is allowed to create blocks.
  4. Calling the `BlockVoting` contract to check whether the block's parent block received enough `votes`.
- 4. Executing all processable Transactions in the block, that are all the Public and the Private transactions the node is party to (after retrieving the Transaction payload from its Transaction Manager, as defined in the [[Transaction Processing & Privacy|Transaction Processing]] page).
-4. Validate the public state by comparing the public state root hash with the state root within the block.
+ 4. Executing all processable Transactions in the block, i.e. the Public Transactions and the Private Transactions the node is party to (after retrieving the Transaction payload from its Transaction Manager, as defined in the [[Transaction Processing & Privacy|Transaction Processing]] page).
+ 4. Validate the public state by comparing the public state root hash with the state root within the block.
 5. Once successfully validated, `Voter` Nodes send their `vote` to the `BlockVoting` contract using a standard Ethereum Transaction that is distributed to all Nodes.  Since `votes` for a given block are cast via standard Transactions, they can only be processed when the next block is created.
-6. `Maker` Node reaches its timeout, determines if the  minimum number of votes have been received for the previous block, and then the block creation - > validation -> consensus process is repeated.  
+6. `Maker` Node reaches its timeout, determines if the  minimum number of votes have been received for the previous block, and then the block creation - > validation -> voting process is repeated.  
 
 ### A Note on Consensus on Private Transactions
 Whilst consensus on private state is implicit through a combination of provably synchronized contract inputs (global Transaction Hash validation check), a provably deterministic EVM (public state validation check), and provable chain synchronization (new blocks only added to the canonical chain), private state consensus can be further validated via a new rpc command, `eth_storageRoot`. This command returns the private state root hash of a contract account at a given block number. This can then be validated against a counterparty's `storageRoot` result off-chain or at the application layer.
