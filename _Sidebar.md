@@ -30,5 +30,6 @@
    * Running Quorum
     * Developing Smart Contracts
     * Setting up a Permissioned Network
+    * Quorum API
 * [[FAQ|FAQ]]
 * [[Product Roadmap|Product Roadmap]]
