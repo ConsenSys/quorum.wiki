@@ -57,9 +57,8 @@ Within a Period:
 3. `Voter` Nodes validate the block.  This includes:
  4. Calling the `BlockVoting` contract to check whether the `Maker` is allowed to create blocks.
  4. Calling the `BlockVoting` contract to check whether the block's parent block received enough `votes`.
- 4. Executing all Public Transactions in the block, hashing the resultant state and comparing that hash to the Public State Hash on the block
- 4. Hashing all Transactions in the block (Public & Private) and comparing that hash to the Transaction Hash on the block. This is not a state check but ensures that all `Voter` Nodes agree on the list of Transactions in the block.
- 4. Executing Private Transactions that it is party to (after retrieving the Transaction payload from its Transaction Manager, as defined in the [[Transaction Processing & Privacy|Transaction Processing]] page).
+ 4. Executing all processable Transactions in the block, that are all the Public and the Private transactions the node is party to (after retrieving the Transaction payload from its Transaction Manager, as defined in the [[Transaction Processing & Privacy|Transaction Processing]] page).
+4. Validate the public state by comparing the public state root hash with the state root within the block.
 5. Once successfully validated, `Voter` Nodes send their `vote` to the `BlockVoting` contract using a standard Ethereum Transaction that is distributed to all Nodes.  Since `votes` for a given block are cast via standard Transactions, they can only be processed when the next block is created.
 6. `Maker` Node reaches its timeout, determines if the  minimum number of votes have been received for the previous block, and then the block creation - > validation -> consensus process is repeated.  
 
