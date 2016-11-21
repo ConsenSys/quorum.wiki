@@ -17,7 +17,7 @@ make test
 ```
 
 ## Installing Constellation
-Grab a binary package for your platform [here](https://github.com/jpmorganchase/constellation/releases) and place it somewhere in PATH, e.g. /usr/local/bin.
+Grab a package for your platform [here](https://github.com/jpmorganchase/constellation/releases), and place the extracted binaries somewhere in PATH, e.g. /usr/local/bin.
 
 ## Testing Privacy
 You can run the [7node example](https://github.com/jpmorganchase/quorum-examples/tree/master/examples/7nodes) to test the privacy features of Quorum. As described in the Quick Start section of the [README](https://github.com/jpmorganchase/quorum), the final step of the 7node `start.sh` script was the sending of a private transaction to generate a (private) smart contract (SimpleStorage) sent from node 1 "for" node 7 (denoted by the public key passed via privateFor: ["ROAZBWtSacxXQrOe3FGAqJDyJjFePR5ce4TSIzmJ0Bc="] in the sendTransaction call). We'll begin by demonstrating only nodes 1 and 7 are able to view the initial state of the contract. Next we have node 1 update the state of this contract and again verify only nodes 1 and 7 are able to see the updated state of the contract after the block containing the update transaction is validated by the network. 
