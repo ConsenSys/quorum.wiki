@@ -5,17 +5,20 @@ Quorum uses standard [Solidity](https://solidity.readthedocs.io/en/develop/) for
 
 ###Creating Public Transactions/Contracts
 
-In order to make a Transacton/Smart Contract viewable and executable by all participants on a given Quorum network, [simply send a standard Ethereum Transaction](https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_sendtransaction) to the network ( leaving the `to` param empty if you want the Transaction to create a Contract).
+In order to make a Transacton/Smart Contract viewable and executable by all participants on a given Quorum network, simply send an Ethereum Transaction to the network ( leaving the `to` param empty if you want the Transaction to create a Contract).
+
+See the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/api.md#privacy-apis) page for details on the Transaction creation call, which includes some modifications to the standard Ethereum call.
 
 > NOTE: Please see the Contract Design Considerations sections below for important points on creating Quorum contracts
 
 ###Creating Private Transactions/Contracts
-In order to make a Transaction/Smart Contract private to a subset of participants on a Quorum network, [send a standard Ethereum Transaction](https://github.com/ethereum/wiki/wiki/JSON-RPC#eth_sendtransaction) but set the `privateFor` parameter on the message to be the public key(s) of the participant(s) that should be able to view and execute the Transaction or Contract code. 
+In order to make a Transaction/Smart Contract private to a subset of participants on a Quorum network, send a standard Ethereum Transaction but set the `privateFor` parameter on the message to be the public key(s) of the participant(s) that should be able to view and execute the Transaction or Contract code. 
 
 Example JSON message below:
 
     '{"jsonrpc":"2.0","method":"eth_sendTransaction","params":[{"from": $FROM_AC, "to": $TO_AC, "data": $CODEHASH, "privateFor": ["$PUBKEY1,PUBKEY2"]}],"id":$ID}'
 
+See the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/api.md#privacy-apis) page for details on the Transaction creation call, which includes some modifications to the standard Ethereum call.
 
 > NOTE: Please see the Contract Design Considerations sections below for important points on creating Quorum contracts
 
@@ -72,3 +75,7 @@ Any additions to the _permissioned-nodes.json_ file will be dynamically picked u
 Removing existing connected nodes from the _permissioned-nodes.json_ file will not immediately drop those existing connected nodes. However, if the connection is dropped for any reason, and a subsequent connect request is made from the dropped node ids, it will be rejected as part of that new request.
 
 > Note: Allowing for dynamic node removal is on the [[Product Roadmap|Product Roadmap]].
+
+##Quorum API
+Please see the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/api.md#quorumchain-apis) page for details on calling and interrogating the `BlockVoting` contract.
+
