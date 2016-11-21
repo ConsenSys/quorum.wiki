@@ -16,6 +16,7 @@
     * Block Creation
     * Block Voting
     * Consensus Process Flow
+    * Quorum Block Structure
 * [[Security & Network Permissioning|Security]]
    * Network Permissioning
     * Enclave Encryption Technique
