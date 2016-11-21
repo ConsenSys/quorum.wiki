@@ -38,8 +38,10 @@ We want the Quorum docs to be as useful as possible so get in touch if you have 
     * Enclave Encryption Technique
     * Private Key Storage Algorithm  
 2. [[Getting Set Up|Getting Set Up]]
- * Building From Source
- * Running Tests
+ * Setup Overview & Quickstart
+ * Building Quorum Node From Source
+ * Running Tests 
+ * Installing Constellation
 3. [[Using Quorum|Using Quorum]]  
    * Running Quorum
     * Developing Smart Contracts
