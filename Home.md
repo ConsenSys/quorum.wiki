@@ -33,6 +33,7 @@ We want the Quorum docs to be as useful as possible so get in touch if you have 
     * Block Creation
     * Block Voting
     * Consensus Process Flow
+    * Quorum Block Structure
  * [[Security & Network Permissioning|Security]]
    * Network Permissioning
     * Enclave Encryption Technique
