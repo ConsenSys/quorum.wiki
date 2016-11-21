@@ -22,8 +22,10 @@
     * Enclave Encryption Technique
     * Private Key Storage Algorithm  
 * [[Getting Set Up|Getting Set Up]]  
- * Building From Source
+ * Setup Overview & Quickstart
+ * Building Quorum Node From Source
  * Running Tests 
+ * Installing Constellation
 * [[Using Quorum|Using Quorum]]  
    * Running Quorum
     * Developing Smart Contracts
