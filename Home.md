@@ -46,5 +46,6 @@ We want the Quorum docs to be as useful as possible so get in touch if you have 
    * Running Quorum
     * Developing Smart Contracts
     * Setting up a Permissioned Network
+    * Quorum API
 4. [[FAQ|FAQ]]
 5. [[Product Roadmap|Product Roadmap]]
