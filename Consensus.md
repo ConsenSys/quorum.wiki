@@ -38,7 +38,7 @@ Multiple Nodes on a Quorum network can be configured as `Maker` Nodes, however t
 
 The timeout duration randomly falls within a `min` and `max` time (in seconds) that are defined in the `BlockMakerStrategy` and that can be set at Node start up via the CLI flags `--minblocktime` and `--maxblocktime`.  If these are not explicitly set at startup then default values will be used.
 
-After a block is successfuly imported as chain head a new pending block is prepared based on top of the block. All processable transactions are selected and applied to the pending state in the new block. If the node is configured with the `Maker` role and is ordered to create a block it will count the votes and selects the parent block. If this block differs from the current local head the block creation fails. If the block was build on top of the correct block the new block is inserted into the block chain and broadcasted to other nodes.
+After a block is successfully imported as chain head a new pending block is prepared on top of that block. All processable transactions are selected and applied to the pending state in the new block. If the node is configured with the `Maker` role and is ordered to create a block, it will first validate that the parent block hash is a valid canonical hash (latest block with required number of votes). If this block differs from the current local head the block creation fails. If the block was built on top of the correct block then the new block is inserted into the block chain and broadcast to other nodes.
 
 Note: in the current implementation, in order to avoid chain-halting due to limited online `Voter` Nodes, the `Maker` node will cast `votes` (if it is configured to be a `Voter`) for the parent block in order to meet the `voteThreshold` and allow the chain to progress. This naturally has control implications and should be managed by ensuring `Voter` Nodes meet their obligations to the network by remaining up.
 
@@ -59,6 +59,7 @@ Within a Period:
  4. Calling the `BlockVoting` contract to check whether the block's parent block received enough `votes`.
  4. Executing all processable Transactions in the block, i.e. the Public Transactions and the Private Transactions the node is party to (after retrieving the Transaction payload from its Transaction Manager, as defined in the [[Transaction Processing & Privacy|Transaction Processing]] page).
  4. Validate the public state by comparing the public state root hash with the state root within the block.
+ 4.  Hashing all Transactions in the block (Public & Private) and comparing that hash to the Transaction Hash on the block. This is not a state check but ensures that all `Voter` Nodes agree on the list of Transactions in the block.
 5. Once successfully validated, `Voter` Nodes send their `vote` to the `BlockVoting` contract using a standard Ethereum Transaction that is distributed to all Nodes.  Since `votes` for a given block are cast via standard Transactions, they can only be processed when the next block is created.
 6. `Maker` Node reaches its timeout, determines if the  minimum number of votes have been received for the previous block, and then the block creation - > validation -> voting process is repeated.  
 
