@@ -4,6 +4,8 @@ This site is for:
 * Smart Contract Developers who would like to build applications on top of Quorum
 * Anyone interested in learning about Quorum
 
+For further information on J.P. Morgan's development of Distributed Ledger Technology please visit our [website](https://www.jpmorgan.com/quorum).
+
 **NOTE**  
 Quorum includes a minimal fork of the go-ethereum client.  If you are new to Ethereum then please read the [[Ethereum Wiki|https://github.com/ethereum/wiki/wiki]] first and familiarize yourself with the [[go-ethereum client|https://github.com/ethereum/go-ethereum]], as this wiki assumes a base understanding of core Ethereum concepts such as Accounts, Transactions, Blocks and Smart Contracts.
 
