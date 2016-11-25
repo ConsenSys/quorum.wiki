@@ -43,7 +43,7 @@ The Quorum Node includes the following modifications to geth:
 [Constellation](https://github.com/jpmorganchase/constellation) is a general-purpose system for submitting information in a secure way. It is comparable to a network of MTA (Message Transfer Agents) where messages are encrypted with PGP. It is not blockchain-specific, and is potentially applicable in many other types of applications where you want individually-sealed message exchange within a network of counterparties. The Constellation module consists of two sub-modules: The  Constellation Node (which is used for Quorum's default implementation of a `PrivateTransactionManager`) and Enclave.
 
 #### Transaction Manager
-Quorum’s Transaction Manager is responsible for Transaction privacy.  It stores and allows access to encrypted transaction data, exchanges encrypted payloads with other participant's Transaction Managers but does not have access to any sensitive private keys. It utilizes the Enclave for cryptographic functionality, and communication with the Enclave is secured using signcryption. (Signcryption is a public key cryptographic method that achieves unforgeability and confidentiality simultaneously.)
+Quorum’s Transaction Manager is responsible for Transaction privacy.  It stores and allows access to encrypted transaction data, exchanges encrypted payloads with other participant's Transaction Managers but does not have access to any sensitive private keys. It utilizes the Enclave for cryptographic functionality (although the Enclave can optionally be hosted by the Transaction Manager itself.)
 
 The Transaction Manager is restful/stateless and can be load balanced easily.
 
