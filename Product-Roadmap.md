@@ -1,7 +1,6 @@
 ## Short Term
 #### Network Management
 * Network Permissioning to be managed via Smart Contracts as opposed to node-specific config
-* Dynamic Voting Threshold adjustment
 * Dynamic Node removal
 * Network Admin Dapp
 
@@ -12,6 +11,7 @@
 ####Consensus
 * Safer 'deadlock management' when Vote Threshold is not met (currently Maker Node can break deadlock by re-voting)
 * Limitations on the number of votes a Voter or Organisation can make  
+* Dynamic Voting Threshold adjustment
 
 ####Performance
 * Parallel Transaction processing
