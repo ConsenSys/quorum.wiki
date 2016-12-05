@@ -1,5 +1,5 @@
 ## Overview
-Quorum introduces a new consensus mechanism dubbed QuorumChain; a time-based, vote-driven, BFT-hardended algorithm that utilises: 
+Whilst the overall goal is to ensure pluggability of consensus mechanisms, the initial consensus mechanism that Quorum supports is a new mechanism dubbed QuorumChain, a time-based, majority-voting algorithm that utilises: 
 * A Smart Contract to govern consensus and manage who can partake in consensus
 * Ethereum Transactions to propagate `votes` through the network 
 * Ethereum's signature validation to validate signatures received from `Maker` and `Voter` nodes
