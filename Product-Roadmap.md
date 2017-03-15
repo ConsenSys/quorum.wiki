@@ -8,14 +8,14 @@
 * Support for private key rotation
 * Ability to extend the list of participants that can access private transactions post transaction creation
 
-####Consensus
+#### Consensus
 * Safer 'deadlock management' when Vote Threshold is not met (currently Maker Node can break deadlock by re-voting)
 * Limitations on the number of votes a Voter or Organisation can make  
 * Dynamic Voting Threshold adjustment
 
-####Performance
+#### Performance
 * Parallel Transaction processing
 
 ## Medium Term
-####Consensus
+#### Consensus
 * Pluggable consensus
