@@ -18,7 +18,7 @@ Quorum currently includes the following components:
 
 Whilst Quorum has been designed with Financial Services use cases in mind, its implementation is not Financial Services specific and hence is appropriate for other industries that are interested in utilizing Ethereum but require the above primary features.
 
-###Background Reading
+### Background Reading
 For more information on the design rationale and background to Quorum, please read the [**Quorum Whitepaper**](https://github.com/jpmorganchase/quorum-docs/blob/master/Quorum%20Whitepaper%20v0.1.pdf), view the [Hyperledger deck](https://drive.google.com/open?id=0B8rVouOzG7cOeHo0M2ZBejZTdGs) or watch the [presentation](https://drive.google.com/open?id=0B8rVouOzG7cOcDg4UkxqdTBacm8) given to the Hyperledger Project Technical Steering Committee meeting on 22-Sept-16.
 
 
@@ -26,7 +26,7 @@ For more information on the design rationale and background to Quorum, please re
 [[https://github.com/jpmorganchase/quorum-docs/blob/master/images/Quorum%20Architecture.JPG]]
 
 ## <a name="3"></a>Component Overview
-###Quorum Node
+### Quorum Node
 The Quorum Node is intentionally designed to be a lightweight fork of geth in order that it can continue to take advantage of the R&D that is taking place within the ever growing Ethereum community.  To that end, Quorum will be updated in-line with future geth releases.
 
 The Quorum Node includes the following modifications to geth:
