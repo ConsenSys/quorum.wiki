@@ -1,9 +1,9 @@
-##Running Quorum  
+## Running Quorum  
 Please see the [ReadMe](https://github.com/jpmorganchase/quorum/blob/master/docs/running.md) for instructions on how to initialize a Quorum network and start Quorum nodes with various roles (`Maker`,`Voter`, Observer).
 ##Developing Smart Contracts
 Quorum uses standard [Solidity](https://solidity.readthedocs.io/en/develop/) for writing Smart Contracts, and generally, these can be designed as you would design Smart Contracts for Ethereum.  Smart Contracts can either be public (i.e. visible and executable by all participants on a given Quorum network) or private to one or more network participants.  Note, however, that Quorum does not introduce new contract Types. Instead, similar to [[Transactions|Transaction Processing]], the concept of public and private contracts is notional only.
 
-###Creating Public Transactions/Contracts
+### Creating Public Transactions/Contracts
 
 In order to make a Transacton/Smart Contract viewable and executable by all participants on a given Quorum network, simply send an Ethereum Transaction to the network ( leaving the `to` param empty if you want the Transaction to create a Contract).
 
@@ -11,7 +11,7 @@ See the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/ap
 
 > NOTE: Please see the Contract Design Considerations sections below for important points on creating Quorum contracts
 
-###Creating Private Transactions/Contracts
+### Creating Private Transactions/Contracts
 In order to make a Transaction/Smart Contract private to a subset of participants on a Quorum network, send a standard Ethereum Transaction but set the `privateFor` parameter on the message to be the public key(s) of the participant(s) that should be able to view and execute the Transaction or Contract code. 
 
 Example JSON message below:
@@ -22,12 +22,12 @@ See the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/ap
 
 > NOTE: Please see the Contract Design Considerations sections below for important points on creating Quorum contracts
 
-###Quorum Contract Design Considerations
+### Quorum Contract Design Considerations
 
 1. *Private contracts cannot update public contracts.*  This is because not all participants will be able to execute a private contract, and so if that contract can update a public contract, then each participant will end up with a different state for the public contract.
 2. *Once a contract has been made public, it can't later be made private.*  If you do need to make a public contract private, it would need to be deleted from the blockchain and a new private contract created.
 
-##Setting up a Permissioned Network
+## Setting up a Permissioned Network
 Network permissioning is enabled at the individual node level by adding the `--permissioned` flag as the command line parameter during node startup. When the flag is added, the node looks for a file named  _permissioned-nodes.json_ in the node's _\<data-dir>_ folder. 
 
 The _permissioned-nodes.json_ file contains a list of node identifiers (enode://remotekey@ip:port) that this specific node will accept incoming connections from and make outgoing connections to.
@@ -45,7 +45,7 @@ The `--permissioned` flag is available under the Miscellaneous list of geth opti
 
 Checkout the [permissions example](https://github.com/jpmorganchase/quorum-examples/tree/master/examples/permissions) on how to run nodes with permissioning enabled, or see the set up instructions below.
 
-###Steps to Enable Permissioning:
+### Steps to Enable Permissioning:
  1. Create a file named _permissioned-nodes.json_ in the _\<data-dir>_ folder, ensuring it is correctly JSON-formatted.
  2. Populate the file with the enode ids of the nodes on the Quorum Network you are setting up/connecting to. 
  3. Start your node with the `--permissioned` command line flag. 
@@ -68,14 +68,14 @@ For example ( node-id is truncated for clarity):
 
 The above will ensure that this node can only accept incoming/outgoing connections from/to the 3 nodes in this whitelist.
 
-###Adding New Nodes:
+### Adding New Nodes:
 Any additions to the _permissioned-nodes.json_ file will be dynamically picked up by the server when subsequent incoming/outgoing requests are made. The node does not need to be restarted in order for the changes to take effect. 
 
-###Removing existing nodes:
+### Removing existing nodes:
 Removing existing connected nodes from the _permissioned-nodes.json_ file will not immediately drop those existing connected nodes. However, if the connection is dropped for any reason, and a subsequent connect request is made from the dropped node ids, it will be rejected as part of that new request.
 
 > Note: Allowing for dynamic node removal is on the [[Product Roadmap|Product Roadmap]].
 
-##Quorum API
+## Quorum API
 Please see the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/api.md#quorumchain-apis) page for details on calling and interrogating the `BlockVoting` contract.
 
