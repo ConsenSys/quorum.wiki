@@ -7,7 +7,7 @@
    * Public Transactions
     * Private Transactions
     * Processing Transactions
-* [[Consensus|Consensus]]   
+* [[QuorumChain Consensus|QuorumChain Consensus]]   
    * Overview
     * Voting Smart Contract
     * Maker Nodes
