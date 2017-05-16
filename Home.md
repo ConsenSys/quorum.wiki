@@ -36,6 +36,7 @@ We want the Quorum docs to be as useful as possible so get in touch if you have 
     * Block Voting
     * Consensus Process Flow
     * Quorum Block Structure
+ * [[Raft Consensus|https://github.com/jpmorganchase/quorum/blob/master/raft/doc.md]]
  * [[Security & Network Permissioning|Security]]
    * Network Permissioning
     * Enclave Encryption Technique
