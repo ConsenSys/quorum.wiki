@@ -6,7 +6,7 @@ Quorum includes a minimalistic fork of the Go Ethereum client (a.k.a geth), and 
 The primary features of Quorum, and therefore extensions over public Ethereum, are:
 
 * Transaction and contract privacy
-* Voting-based consensus mechanism 
+* Multiple voting-based consensus mechanisms
 * Network/Peer permissions management
 * Higher performance
 
