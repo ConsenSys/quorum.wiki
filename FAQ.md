@@ -2,6 +2,7 @@
 * [How does Quorum achieve consensus on Private Transactions?](#faq2)
 * [How does a Voter node vote for a block if that block contains transactions that it is not privy to?](#faq3)
 * [Are there any restrictions on the transaction size for private transactions (since they are encrypted)?](#faq4)
+* [Can I prevent QuorumChain consensus from continually creating blocks?](#faq5)
 
 ### <a name="faq1"></a>How does Quorum achieve Transaction privacy?
 Quorum achieves Transaction Privacy by:
@@ -21,3 +22,6 @@ There is no relationship between a Node's ability to vote for a block and the se
 
 ### <a name="faq4"></a>Are there any restrictions on the transaction size for private transactions (since they are encrypted)?
 The only restriction is the gas limit on the transaction. Constellation does not have a size limit (although maybe it should be possible to set one). If anything, performing large transactions as private transactions will improve performance because most of the network only sees hash digests. In terms of performance of transferring large data blobs between geographically distributed nodes, it would be equivalent performance to PGP encrypting the file and transferring it over http/https..so very fast. If you are doing sequential transactions then of course you will have to wait for those transfers, but there is no special overhead by the payload being large if you are doing separate/concurrent transactions, subject to network bandwidth limits. Constellation does everything in parallel. 
+
+### <a name="faq5"></a>Can I prevent QuorumChain consensus from continually creating blocks?
+Yes you can, for example [this](https://github.com/ConsenSys/QuorumNetworkManager/blob/master/pauseBlockMaking.js) script achieves that.  Note however that QuorumChain deliberately continually creates blocks because it is a fork-allowing consensus mechanism.  As a result, in order to secure the historical chain, blocks are continually added to make it more difficult to tamper with historical data.
