@@ -1,6 +1,7 @@
 * [How does Quorum achieve Transaction privacy?](#faq1)
 * [How does Quorum achieve consensus on Private Transactions?](#faq2)
 * [How does a Voter node vote for a block if that block contains transactions that it is not privy to?](#faq3)
+* [Are there any restrictions on the transaction size for private transactions (since they are encrypted)?](#faq4)
 
 ### <a name="faq1"></a>How does Quorum achieve Transaction privacy?
 Quorum achieves Transaction Privacy by:
@@ -17,3 +18,6 @@ Please see the [[QuorumChain Consensus|QuorumChain Consensus]] and [[Transaction
 
 ### <a name="faq3"></a>How does a Voter node vote for a block if that block contains transactions that it is not privy to?
 There is no relationship between a Node's ability to vote for a block and the set of Transactions within that block.  Voter nodes will validate the block (Quorum's block validation is slightly modified from Ethereum block validation, notably it includes a check that the block Maker is allowed to create the block) and once successfully validated, will cast their vote. If they are not privy to any of the 'Private Transactions' within the block, then they will not perform any state validation, as they will simply skip those Transactions.  Please see the [[QuorumChain Consensus|QuorumChain Consensus]] page for more info.
+
+### <a name="faq4"></a>Are there any restrictions on the transaction size for private transactions (since they are encrypted)?
+The only restriction is the gas limit on the transaction. Constellation does not have a size limit (although maybe it should be possible to set one). If anything, performing large transactions as private transactions will improve performance because most of the network only sees hash digests. In terms of performance of transferring large data blobs between geographically distributed nodes, it would be equivalent performance to PGP encrypting the file and transferring it over http/https..so very fast. If you are doing sequential transactions then of course you will have to wait for those transfers, but there is no special overhead by the payload being large if you are doing separate/concurrent transactions, subject to network bandwidth limits. Constellation does everything in parallel. 
