@@ -33,5 +33,6 @@
     * Developing Smart Contracts
     * Setting up a Permissioned Network
     * Quorum API
+    * Using ZSL
 * [[FAQ|FAQ]]
 * [[Product Roadmap|Product Roadmap]]
