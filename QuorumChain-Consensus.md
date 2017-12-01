@@ -1,3 +1,7 @@
+### *Note: QuorumChain was removed in Quorum 2.0. The information on this page only applies to Quorum v1.*
+
+---
+
 ## Overview
 Whilst the overall goal is to ensure pluggability of consensus mechanisms, the initial consensus mechanism that Quorum supports is a new mechanism dubbed QuorumChain, a time-based, majority-voting algorithm that utilises: 
 * A Smart Contract to govern consensus and manage who can partake in consensus
@@ -11,7 +15,7 @@ Block creation is only allowed by nodes that have been given the `Maker` role. A
 Nodes can be given no role, one of the roles or both roles through command line arguments.
 
 ## Voting Smart Contract
-QuorumChain is implemented in the `BlockVoting` contract (found [here](https://github.com/jpmorganchase/quorum/blob/master/core/quorum/block_voting.sol)) which is set at address `0x0000000000000000000000000000000000000020` within the Genesis block. That address, the pre-compiled byte code for the `BlockVoting` contract and its associated ABI are hard coded into the Quorum client. If the consensus rules within the `BlockVoting` contract need to be updated then the new code needs to be compiled and the Quorum client needs to be updated to reflect the new code.
+QuorumChain is implemented in the `BlockVoting` contract (found [here](https://github.com/jpmorganchase/quorum/blob/3a9ef674b76acf981da26739c7795e6e8accd489/core/quorum/block_voting.sol)) which is set at address `0x0000000000000000000000000000000000000020` within the Genesis block. That address, the pre-compiled byte code for the `BlockVoting` contract and its associated ABI are hard coded into the Quorum client. If the consensus rules within the `BlockVoting` contract need to be updated then the new code needs to be compiled and the Quorum client needs to be updated to reflect the new code.
 
 Through predefined functions on the contract, `Voters` and `Makers` can be added or removed, and the minimum number of `votes` before a block is selected as the winner can be configured.
 
