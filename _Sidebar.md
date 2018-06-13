@@ -8,7 +8,6 @@
    * Public Transactions
     * Private Transactions
     * Processing Transactions
- * [[QuorumChain Consensus|QuorumChain-Consensus-%5BQuorum-v1.x-ONLY%5D]] 
  * [QuorumChain Consensus](QuorumChain-Consensus-%5BQuorum-v1.x-ONLY%5D)  
    * Overview
     * Voting Smart Contract
