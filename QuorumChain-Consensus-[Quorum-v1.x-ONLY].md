@@ -1,4 +1,4 @@
-### *Note: QuorumChain was removed in Quorum 2.0. The information on this page only applies to Quorum v1.*
+### *Note: QuorumChain was removed in Quorum 2.0. The information on this page only applies to Quorum v1.x
 
 ---
 
