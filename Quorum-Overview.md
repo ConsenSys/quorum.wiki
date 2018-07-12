@@ -13,8 +13,8 @@ The primary features of Quorum, and therefore extensions over public Ethereum, a
 Quorum currently includes the following components:
 
 * Quorum Node (modified Geth Client)
-* Constellation - Transaction Manager
-* Constellation - Enclave
+* Tessera - Transaction Manager
+* Tessera - Enclave
 
 Whilst Quorum has been designed with Financial Services use cases in mind, its implementation is not Financial Services specific and hence is appropriate for other industries that are interested in utilizing Ethereum but require the above primary features.
 
@@ -30,7 +30,7 @@ For more information on the design rationale and background to Quorum, please re
 The Quorum Node is intentionally designed to be a lightweight fork of geth in order that it can continue to take advantage of the R&D that is taking place within the ever growing Ethereum community.  To that end, Quorum will be updated in-line with future geth releases.
 
 The Quorum Node includes the following modifications to geth:
- 1. ‘Proof of work’ consensus algorithm has been replaced with ‘QuorumChain’ consensus, a vote-based consensus mechanism.
+ 1. Consensus is achieved with the Raft or Istanbul BFT consensus algorithms instead of using Proof-of-Work.
  2. The P2P layer has been modified to only allow connections to/from permissioned nodes.
  3. The block generation logic has been modified to replace the ‘global state root’ check with a new ‘global public state root’.
  4. The block validation logic has been modified to replace the ‘global state root’ in the block header with the ‘global public state root’
@@ -39,8 +39,11 @@ The Quorum Node includes the following modifications to geth:
  7. Transaction creation has been modified to allow for Transaction data to be replaced by encrypted hashes in order to preserve private data where required
  8. The pricing of Gas has been removed, although Gas itself remains
 
-### Constellation
-[Constellation](https://github.com/jpmorganchase/constellation) is a general-purpose system for submitting information in a secure way. It is comparable to a network of MTA (Message Transfer Agents) where messages are encrypted with PGP. It is not blockchain-specific, and is potentially applicable in many other types of applications where you want individually-sealed message exchange within a network of counterparties. The Constellation module consists of two sub-modules: The  Constellation Node (which is used for Quorum's default implementation of a `PrivateTransactionManager`) and Enclave.
+### Tessera
+[Tessera](https://github.com/jpmorganchase/tessera) is a general-purpose system for submitting information in a secure way. It is comparable to a network of MTA (Message Transfer Agents) where messages are encrypted with PGP. It is not blockchain-specific, and is potentially applicable in many other types of applications where you want individually-sealed message exchange within a network of counterparties. The Tessera module consists of two sub-modules: 
+* The Tessera Node (which is used for Quorum's default implementation of a `PrivateTransactionManager`) 
+* The Enclave
+
 
 #### Transaction Manager
 Quorum’s Transaction Manager is responsible for Transaction privacy.  It stores and allows access to encrypted transaction data, exchanges encrypted payloads with other participant's Transaction Managers but does not have access to any sensitive private keys. It utilizes the Enclave for cryptographic functionality (although the Enclave can optionally be hosted by the Transaction Manager itself.)

@@ -1,5 +1,6 @@
 ## Running Quorum  
-Please see the [ReadMe](https://github.com/jpmorganchase/quorum/blob/master/docs/running.md) for instructions on how to initialize a Quorum network and start Quorum nodes with various roles (`Maker`,`Voter`, Observer).
+See the [Running Quorum Readme](https://github.com/jpmorganchase/quorum/blob/master/docs/running.md) for instructions on how to initialize a Quorum network and start Quorum nodes with various roles (`Maker`,`Voter`, `Observer`).
+
 ##Developing Smart Contracts
 Quorum uses standard [Solidity](https://solidity.readthedocs.io/en/develop/) for writing Smart Contracts, and generally, these can be designed as you would design Smart Contracts for Ethereum.  Smart Contracts can either be public (i.e. visible and executable by all participants on a given Quorum network) or private to one or more network participants.  Note, however, that Quorum does not introduce new contract Types. Instead, similar to [[Transactions|Transaction Processing]], the concept of public and private contracts is notional only.
 
@@ -83,6 +84,6 @@ Please see the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/
 
 J.P. Morgan and the Zcash team partnered to create a proof of concept (POC) implementation of ZSL for Quorum, which enables the issuance of digital assets using ZSL-enabled public smart contracts (z-contracts). We refer to such digital assets as “z-tokens”. Z-tokens can be shielded from public view and transacted privately. Proof that a shielded transaction has been executed can be presented to a private contract, thereby allowing the private contract to update its state in response to shielded transactions that are executed using public z-contracts. 
 
-This combination of Constellation’s private contracts with ZSL’s z-contracts, allows obligations that arise from a private contract, to be settled using shielded transfers of z-tokens, while maintaining full privacy and confidentiality.
+This combination of Tessera’s private contracts with ZSL’s z-contracts, allows obligations that arise from a private contract, to be settled using shielded transfers of z-tokens, while maintaining full privacy and confidentiality.
 
-For more information, see the [ZSL](https://github.com/jpmorganchase/quorum/wiki/ZSL) page on the wiki.
+For more information, see the [ZSL section](https://github.com/jpmorganchase/quorum/wiki/ZSL) of this wiki.

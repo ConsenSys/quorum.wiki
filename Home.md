@@ -14,42 +14,44 @@ If you would like to get a better understanding of the Quorum architecture and h
 
 We want the Quorum docs to be as useful as possible so get in touch if you have any questions or suggested updates.
 
-## Wiki Contents
-
-
+## Wiki Contents  
 1. [[Getting To Know Quorum|Getting To Know Quorum]]
- * [[Quorum Overview|Quorum Overview]]
-   * What Is Quorum?
-    *  Architecture
-    *  Component Overview
- * [[Transaction Processing & Privacy|Transaction Processing]]
-   * Public Transactions
-    * Private Transactions
-    * Processing Transactions
- * [[QuorumChain Consensus|QuorumChain Consensus]]   
-   * Overview
-    * Voting Smart Contract
-    * Maker Nodes
-    * Voter Nodes
-    * Observer Nodes
-    * Block Creation
-    * Block Voting
-    * Consensus Process Flow
-    * Quorum Block Structure
- * [[Raft Consensus|https://github.com/jpmorganchase/quorum/blob/master/raft/doc.md]]
- * [[Security & Network Permissioning|Security]]
-   * Network Permissioning
-    * Enclave Encryption Technique
-    * Private Key Storage Algorithm  
+    * [[Quorum Overview|Quorum Overview]]
+        * What Is Quorum?
+        * Architecture
+        * Component Overview
+    * [[Transaction Processing & Privacy|Transaction Processing]]
+        * Public Transactions
+        * Private Transactions
+        * Processing Transactions
+    * [[QuorumChain Consensus|QuorumChain-Consensus-%5BQuorum-v1.x-ONLY%5D]]   
+        * Overview
+        * Voting Smart Contract
+        * Maker Nodes
+        * Voter Nodes
+        * Observer Nodes
+        * Block Creation
+        * Block Voting
+        * Consensus Process Flow
+        * Quorum Block Structure
+    * [[Quorum Consensus|Quorum Consensus]]
+        * Raft-based Consensus
+        * Istanbul BFT Consensus
+    * [[Raft Consensus|https://github.com/jpmorganchase/quorum/blob/master/raft/doc.md]]
+    * [[Security & Network Permissioning|Security]]
+        * Network Permissioning
+        * Enclave Encryption Technique
+        * Private Key Storage Algorithm  
 2. [[Getting Set Up|Getting Set Up]]
- * Setup Overview & Quickstart
- * Building Quorum Node From Source
- * Running Tests 
- * Installing Constellation
+    * Setup Overview & Quickstart
+    * Building Quorum Node From Source
+    * Running Tests 
+    * Installing Constellation
 3. [[Using Quorum|Using Quorum]]  
-   * Running Quorum
+    * Running Quorum
     * Developing Smart Contracts
     * Setting up a Permissioned Network
     * Quorum API
+    * Using ZSL
 4. [[FAQ|FAQ]]
 5. [[Product Roadmap|Product Roadmap]]

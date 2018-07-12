@@ -6,24 +6,24 @@
 * [Protocol](#protocol)
 
 ## Overview
-Quorum supports both Public Contracts (which are executed in the standard Ethereum way, and are visible to all participants in the distributed ledger) and Private Contracts (which are shared between the parties to the private contract using Constellation, but can not be read by other participants). This approach preserves the privacy of the parties to the private contract, and the confidentiality of the private contract’s business logic. However, a key limitation is that it does not support prevention of double-spending for digital assets that are exchanged within private contracts. 
+Quorum supports both Public Contracts (which are executed in the standard Ethereum way, and are visible to all participants in the distributed ledger) and Private Contracts (which are shared between the parties to the private contract using Tessera, but can not be read by other participants). This approach preserves the privacy of the parties to the private contract, and the confidentiality of the private contract’s business logic. However, a key limitation is that it does not support prevention of double-spending for digital assets that are exchanged within private contracts. 
 
 ZSL (zero-knowledge security layer) is a protocol designed by the team behind Zcash, that leverages zk-SNARKS to enable the transfer of digital assets on a distributed ledger, without revealing any information about the Sender, Recipient, or the quantity of assets that are being transferred. 
 
 J.P. Morgan and the Zcash team partnered to create a proof of concept (POC) implementation of ZSL for Quorum, which enables the issuance of digital assets using ZSL-enabled public smart contracts (z-contracts). We refer to such digital assets as “z-tokens”. Z-tokens can be shielded from public view and transacted privately. Proof that a shielded transaction has been executed can be presented to a private contract, thereby allowing the private contract to update its state in response to shielded transactions that are executed using public z-contracts. 
 
-This combination of Constellation’s private contracts with ZSL’s z-contracts, allows obligations that arise from a private contract, to be settled using shielded transfers of z-tokens, while maintaining full privacy and confidentiality.
+This combination of Tessera’s private contracts with ZSL’s z-contracts, allows obligations that arise from a private contract, to be settled using shielded transfers of z-tokens, while maintaining full privacy and confidentiality.
 
 For more background, please read the [POC Technical Design Document](https://github.com/jpmorganchase/zsl-q/blob/master/docs/ZSL-Quorum-POC_TDD_v1.3pub.pdf).
 
 ## Implementation
 The ZSL proof of concept has been implemented as follows: 
 * ZSL-specific code resides in the [`zsl-q`](https://github.com/jpmorganchase/zsl-q) repo
-* the Quorum integration is implemented as a separate branch of the Quorum repo (the [`zsl_geth1.5`](https://github.com/jpmorganchase/quorum/tree/zsl_geth1.5) branch)
-* there is also a ZSL-specific branch of the quorum-examples repo, (the [`zsl_geth1.5`](https://github.com/jpmorganchase/quorum-examples/tree/zsl_geth1.5) branch)and
+* The Quorum integration is implemented as a separate branch of the Quorum repo (the [`zsl_geth1.5`](https://github.com/jpmorganchase/quorum/tree/zsl_geth1.5) branch)
+* There is also a ZSL-specific branch of the quorum-examples repo, (the [`zsl_geth1.5`](https://github.com/jpmorganchase/quorum-examples/tree/zsl_geth1.5) branch)and
 * The [`zsl-q-params`](https://github.com/jpmorganchase/zsl-q-params) repo contains the shared parameters required for generating and verifying the zk-SNARK proofs.
 
-Full instructions on how to install Quorum with ZSL can be found in [`zsl-q/README.md`](https://github.com/jpmorganchase/zsl-q/blob/master/README.md)
+Full instructions on how to install Quorum with ZSL can be found in the [zsl-q README](https://github.com/jpmorganchase/zsl-q/blob/master/README.md).
 
 Please note that this POC is intended to demonstrate how ZSL can complement Quorum, and provide a platform for experimentation and exploration of different use cases. It implements a simplified, stripped-down version of the Zerocash protocol to enable rapid prototyping. There is no formal security proof for the protocol, exception-handling has not been implemented for proof verification, the software has not been subjected to rigorous testing, and **it should not be considered “production-ready”**. 
 
@@ -40,7 +40,7 @@ The following example illustrates a specific use case for Quorum with ZSL - a si
 * Alice owns some USD z-tokens, and Bob owns some ACME z-tokens. Both their holdings are shielded (i.e. a third-party observer cannot tell who owns what). 
 
 ### User Story:
-1. **A Private Contract is established between Alice and Bob using Constellation.**
+1. **A Private Contract is established between Alice and Bob using Tessera.**
      1. The Private Contract specifies an equity trade of a specific quantity of ACME shares at a specific price in USD, between two specific parties: Alice (who is buying the ACME shares) and Bob (who is selling ACME shares). 
      1. The Private Contract references the USD and ACME z-contracts, and the relevant public keys and payment addresses of the parties. 
      1. One party initialises the contract (this is the equivalent of bidding/offering). It doesn't matter which party does this - in this example, it's Alice. 
