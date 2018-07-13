@@ -10,7 +10,6 @@
 * [[Quorum Consensus|Quorum Consensus]]
     * Raft-based Consensus
     * Istanbul BFT Consensus
-* [[Raft Consensus|https://github.com/jpmorganchase/quorum/blob/master/raft/doc.md]]
 * [[Security & Network Permissioning|Security]]
     * Network Permissioning
     * Enclave Encryption Technique
