@@ -24,16 +24,6 @@ We want the Quorum docs to be as useful as possible so get in touch if you have 
         * Public Transactions
         * Private Transactions
         * Processing Transactions
-    * [[QuorumChain Consensus|QuorumChain-Consensus-%5BQuorum-v1.x-ONLY%5D]]   
-        * Overview
-        * Voting Smart Contract
-        * Maker Nodes
-        * Voter Nodes
-        * Observer Nodes
-        * Block Creation
-        * Block Voting
-        * Consensus Process Flow
-        * Quorum Block Structure
     * [[Quorum Consensus|Quorum Consensus]]
         * Raft-based Consensus
         * Istanbul BFT Consensus
