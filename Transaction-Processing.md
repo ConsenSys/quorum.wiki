@@ -26,7 +26,7 @@ The result is that if a Private Transaction is sent to an Account that holds Con
 ### Private Transaction Process Flow
 Below is a description of how Private Transactions are processed in Quorum:
 
-![Quorum Tessera Privacy Flow](https://github.com/QuorumEngineering/tessera/blob/master/Tessera%20Privacy%20Flow.jpeg)
+![Quorum Tessera Privacy Flow](https://github.com/QuorumEngineering/tessera/blob/master/Tessera%20Privacy%20flow.jpeg)
 
 In this example, Party A and Party B are party to Transaction AB, whilst Party C is not.
 
