@@ -1,6 +1,6 @@
 One of the key features of Quorum is that of Transaction Privacy.  To that end, we introduce the notion of 'Public Transactions' and 'Private Transactions'.  Note that this is a notional concept only and Quorum does not introduce new Transaction Types, but rather, the Ethereum Transaction Model has been extended to include an optional `privateFor` parameter (the population of which results in a Transaction being treated as private by Quorum) and the Transaction Type has a new `IsPrivate` method to identify such Transactions.
 
-[Tessera](https://github.com/jpmorganchase/tessera) is used by Quorum to transfer private payloads to their intended recipients, performing encryption and related operations in the process.
+[Tessera](https://github.com/QuorumEngineering/tessera) is used by Quorum to transfer private payloads to their intended recipients, performing encryption and related operations in the process.
 
 ## Public Transactions
 So called 'Public Transactions' are those Transactions whose payload is visible to all participants of the same Quorum network. These are [created as standard Ethereum Transactions in the usual way](https://github.com/ethereum/wiki/wiki/JavaScript-API#web3ethsendtransaction).

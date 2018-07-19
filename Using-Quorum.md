@@ -1,6 +1,3 @@
-## Running Quorum  
-See the [Running Quorum Readme](https://github.com/jpmorganchase/quorum/blob/master/docs/running.md) for instructions on how to initialize a Quorum network and start Quorum nodes with various roles (`Maker`,`Voter`, `Observer`).
-
 ##Developing Smart Contracts
 Quorum uses standard [Solidity](https://solidity.readthedocs.io/en/develop/) for writing Smart Contracts, and generally, these can be designed as you would design Smart Contracts for Ethereum.  Smart Contracts can either be public (i.e. visible and executable by all participants on a given Quorum network) or private to one or more network participants.  Note, however, that Quorum does not introduce new contract Types. Instead, similar to [[Transactions|Transaction Processing]], the concept of public and private contracts is notional only.
 
@@ -8,7 +5,7 @@ Quorum uses standard [Solidity](https://solidity.readthedocs.io/en/develop/) for
 
 In order to make a Transacton/Smart Contract viewable and executable by all participants on a given Quorum network, simply send an Ethereum Transaction to the network ( leaving the `to` param empty if you want the Transaction to create a Contract).
 
-See the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/api.md#privacy-apis) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
+See the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/feature/readme-updates/docs/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
 
 > NOTE: Please see the Contract Design Considerations sections below for important points on creating Quorum contracts
 
@@ -19,7 +16,7 @@ Example JSON message below:
 
     '{"jsonrpc":"2.0","method":"eth_sendTransaction","params":[{"from": $FROM_AC, "to": $TO_AC, "data": $CODEHASH, "privateFor": ["$PUBKEY1,PUBKEY2"]}],"id":$ID}'
 
-See the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/api.md#privacy-apis) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
+See the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/feature/readme-updates/docs/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
 
 > NOTE: Please see the Contract Design Considerations sections below for important points on creating Quorum contracts
 
@@ -44,7 +41,6 @@ The `--permissioned` flag is available under the Miscellaneous list of geth opti
 
 > Note: Delegating network permissioning to individual nodes has obvious drawbacks.  Moving permissioning to a Smart Contract based model to alleviate this is on the [[Product Roadmap|Product Roadmap]].
 
-Checkout the [permissions example](https://github.com/jpmorganchase/quorum-examples/tree/master/examples/permissions) on how to run nodes with permissioning enabled, or see the set up instructions below.
 
 ### Steps to Enable Permissioning:
  1. Create a file named _permissioned-nodes.json_ in the _\<data-dir>_ folder, ensuring it is correctly JSON-formatted.
@@ -78,7 +74,7 @@ Removing existing connected nodes from the _permissioned-nodes.json_ file will n
 > Note: Allowing for dynamic node removal is on the [[Product Roadmap|Product Roadmap]].
 
 ## Quorum API
-Please see the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/api.md#quorumchain-apis) page for details on calling and interrogating the `BlockVoting` contract.
+Please see the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/feature/readme-updates/docs/api.md) page for details.
 
 ## Using ZSL
 

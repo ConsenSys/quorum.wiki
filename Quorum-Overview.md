@@ -40,7 +40,7 @@ The Quorum Node includes the following modifications to geth:
  8. The pricing of Gas has been removed, although Gas itself remains
 
 ### Tessera
-[Tessera](https://github.com/jpmorganchase/tessera) is a general-purpose system for submitting information in a secure way. It is comparable to a network of MTA (Message Transfer Agents) where messages are encrypted with PGP. It is not blockchain-specific, and is potentially applicable in many other types of applications where you want individually-sealed message exchange within a network of counterparties. The Tessera module consists of two sub-modules: 
+[Tessera](https://github.com/QuorumEngineering/tessera) is a general-purpose system for submitting information in a secure way. It is comparable to a network of MTA (Message Transfer Agents) where messages are encrypted with PGP. It is not blockchain-specific, and is potentially applicable in many other types of applications where you want individually-sealed message exchange within a network of counterparties. The Tessera module consists of two sub-modules: 
 * The Tessera Node (which is used for Quorum's default implementation of a `PrivateTransactionManager`) 
 * The Enclave
 
