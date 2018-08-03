@@ -3,7 +3,7 @@ Quorum uses standard [Solidity](https://solidity.readthedocs.io/en/develop/) for
 
 ### Creating Public Transactions/Contracts
 
-In order to make a Transacton/Smart Contract viewable and executable by all participants on a given Quorum network, simply send an Ethereum Transaction to the network ( leaving the `to` param empty if you want the Transaction to create a Contract).
+In order to make a Transaction/Smart Contract viewable and executable by all participants on a given Quorum network, simply send an Ethereum Transaction to the network ( leaving the `to` param empty if you want the Transaction to create a Contract).
 
 See the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/feature/readme-updates/docs/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
 
