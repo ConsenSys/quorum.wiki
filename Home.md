@@ -26,7 +26,7 @@ We want the Quorum docs to be as useful as possible so get in touch if you have 
    * Public Transactions
     * Private Transactions
     * Processing Transactions
- * [[QuorumChain Consensus|QuorumChain Consensus]]   
+ * [QuorumChain Consensus](QuorumChain-Consensus-%5BQuorum-v1.x-ONLY%5D) **Quorum v1.x ONLY**
    * Overview
     * Voting Smart Contract
     * Maker Nodes
