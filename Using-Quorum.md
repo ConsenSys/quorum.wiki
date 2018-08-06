@@ -5,7 +5,7 @@ Quorum uses standard [Solidity](https://solidity.readthedocs.io/en/develop/) for
 
 In order to make a Transaction/Smart Contract viewable and executable by all participants on a given Quorum network, simply send an Ethereum Transaction to the network ( leaving the `to` param empty if you want the Transaction to create a Contract).
 
-See the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/feature/readme-updates/docs/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
+See the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/master/docs/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
 
 > NOTE: Please see the Contract Design Considerations sections below for important points on creating Quorum contracts
 
@@ -16,7 +16,7 @@ Example JSON message below:
 
     '{"jsonrpc":"2.0","method":"eth_sendTransaction","params":[{"from": $FROM_AC, "to": $TO_AC, "data": $CODEHASH, "privateFor": ["$PUBKEY1,PUBKEY2"]}],"id":$ID}'
 
-See the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/feature/readme-updates/docs/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
+See the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/master/docs/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
 
 > NOTE: Please see the Contract Design Considerations sections below for important points on creating Quorum contracts
 
@@ -40,7 +40,6 @@ The `--permissioned` flag is available under the Miscellaneous list of geth opti
       --permissioned          If enabled, the node will allow only a defined list of nodes to connect
 
 > Note: Delegating network permissioning to individual nodes has obvious drawbacks.  Moving permissioning to a Smart Contract based model to alleviate this is on the [[Product Roadmap|Product Roadmap]].
-
 
 ### Steps to Enable Permissioning:
  1. Create a file named _permissioned-nodes.json_ in the _\<data-dir>_ folder, ensuring it is correctly JSON-formatted.
@@ -74,7 +73,7 @@ Removing existing connected nodes from the _permissioned-nodes.json_ file will n
 > Note: Allowing for dynamic node removal is on the [[Product Roadmap|Product Roadmap]].
 
 ## Quorum API
-Please see the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/feature/readme-updates/docs/api.md) page for details.
+Please see the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/master/docs/api.md) page for details.
 
 ## Using ZSL
 
