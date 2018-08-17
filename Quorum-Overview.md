@@ -13,8 +13,8 @@ The primary features of Quorum, and therefore extensions over public Ethereum, a
 Quorum currently includes the following components:
 
 * Quorum Node (modified Geth Client)
-* Tessera - Transaction Manager
-* Tessera - Enclave
+* Constellation/Tessera - Transaction Manager
+* Constellation/Tessera - Enclave
 
 Whilst Quorum has been designed with Financial Services use cases in mind, its implementation is not Financial Services specific and hence is appropriate for other industries that are interested in utilizing Ethereum but require the above primary features.
 
@@ -39,9 +39,9 @@ The Quorum Node includes the following modifications to geth:
  7. Transaction creation has been modified to allow for Transaction data to be replaced by encrypted hashes in order to preserve private data where required
  8. The pricing of Gas has been removed, although Gas itself remains
 
-### Tessera
-[Tessera](https://github.com/QuorumEngineering/tessera) is a general-purpose system for submitting information in a secure way. It is comparable to a network of MTA (Message Transfer Agents) where messages are encrypted with PGP. It is not blockchain-specific, and is potentially applicable in many other types of applications where you want individually-sealed message exchange within a network of counterparties. The Tessera module consists of two sub-modules: 
-* The Tessera Node (which is used for Quorum's default implementation of a `PrivateTransactionManager`) 
+### Constellation & Tessera
+[Constellation](https://github.com/jpmorganchase/constellation) and [Tessera](https://github.com/jpmorganchase/tessera) are Haskell and Java implementations of a general-purpose system for submitting information in a secure way. They are comparable to a network of MTA (Message Transfer Agents) where messages are encrypted with PGP. It is not blockchain-specific, and are potentially applicable in many other types of applications where you want individually-sealed message exchange within a network of counterparties. The Constellation and Tessera modules consist of two sub-modules: 
+* The Node (which is used for Quorum's default implementation of a `PrivateTransactionManager`) 
 * The Enclave
 
 
