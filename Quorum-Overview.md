@@ -23,7 +23,7 @@ For more information on the design rationale and background to Quorum, please re
 
 
 ## <a name="2"></a>Logical Architecture Diagram
-![Quorum Architecture Diagram](QuorumArchitecture.png)
+[[https://github.com/jpmorganchase/quorum-docs/blob/master/images/Quorum%20Architecture.JPG]]
 
 ## <a name="3"></a>Component Overview
 ### Quorum Node
