@@ -5,7 +5,7 @@ Quorum uses standard [Solidity](https://solidity.readthedocs.io/en/develop/) for
 
 In order to make a Transaction/Smart Contract viewable and executable by all participants on a given Quorum network, simply send an Ethereum Transaction to the network ( leaving the `to` param empty if you want the Transaction to create a Contract).
 
-See the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/master/docs/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
+See the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
 
 > NOTE: Please see the Contract Design Considerations sections below for important points on creating Quorum contracts
 
@@ -16,7 +16,7 @@ Example JSON message below:
 
     '{"jsonrpc":"2.0","method":"eth_sendTransaction","params":[{"from": $FROM_AC, "to": $TO_AC, "data": $CODEHASH, "privateFor": ["$PUBKEY1,PUBKEY2"]}],"id":$ID}'
 
-See the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/master/docs/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
+See the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
 
 > NOTE: Please see the Contract Design Considerations sections below for important points on creating Quorum contracts
 
@@ -73,12 +73,12 @@ Removing existing connected nodes from the _permissioned-nodes.json_ file will n
 > Note: Allowing for dynamic node removal is on the [[Product Roadmap|Product Roadmap]].
 
 ## Quorum API
-Please see the [Quorum API](https://github.com/QuorumEngineering/quorum-mirror/blob/master/docs/api.md) page for details.
+Please see the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/api.md) page for details.
 
 ## Using ZSL
 
 J.P. Morgan and the Zcash team partnered to create a proof of concept (POC) implementation of ZSL for Quorum, which enables the issuance of digital assets using ZSL-enabled public smart contracts (z-contracts). We refer to such digital assets as “z-tokens”. Z-tokens can be shielded from public view and transacted privately. Proof that a shielded transaction has been executed can be presented to a private contract, thereby allowing the private contract to update its state in response to shielded transactions that are executed using public z-contracts. 
 
-This combination of Tessera’s private contracts with ZSL’s z-contracts, allows obligations that arise from a private contract, to be settled using shielded transfers of z-tokens, while maintaining full privacy and confidentiality.
+This combination of Constellation/Tessera’s private contracts with ZSL’s z-contracts, allows obligations that arise from a private contract, to be settled using shielded transfers of z-tokens, while maintaining full privacy and confidentiality.
 
 For more information, see the [[ZSL|ZSL]] page of this wiki.
