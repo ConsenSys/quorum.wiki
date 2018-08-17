@@ -35,6 +35,7 @@ We want the Quorum docs to be as useful as possible so get in touch if you have 
     * Setup Overview & Quickstart
     * Building Quorum Node From Source
     * Running Tests 
+    * Installing Constellation
     * Installing Tessera
 3. [[Using Quorum|Using Quorum]]  
     * Running Quorum
