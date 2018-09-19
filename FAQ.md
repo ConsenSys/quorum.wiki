@@ -1,6 +1,8 @@
 * [How does Quorum achieve Transaction Privacy?](#faq1)
 * [How does Quorum achieve consensus on Private Transactions?](#faq2)
 * [Are there any restrictions on the transaction size for private transactions (since they are encrypted)?](#faq3)
+* [Should I include originating node in private transaction?](#faq4)
+* [Is it possible to run a Quorum node without Transaction Manager?](#faq5)
 
 ### <a name="faq1"></a>How does Quorum achieve Transaction Privacy?
 Quorum achieves Transaction Privacy by:
@@ -18,4 +20,10 @@ Quorum nodes maintain two Patricia Merkle Tries: one for private state and one f
 Please see the [[Quorum Consensus|Quorum Consensus]] and [[Transaction Processing & Privacy|Transaction Processing]] pages for more info.
 
 ### <a name="faq3"></a>Are there any restrictions on the transaction size for private transactions (since they are encrypted)?
-The only restriction is the gas limit on the transaction. Constellation/Tessera does not have a size limit (although maybe it should be possible to set one). If anything, performing large transactions as private transactions will improve performance because most of the network only sees hash digests. In terms of performance of transferring large data blobs between geographically distributed nodes, it would be equivalent performance to PGP encrypting the file and transferring it over http/https..so very fast. If you are doing sequential transactions then of course you will have to wait for those transfers, but there is no special overhead by the payload being large if you are doing separate/concurrent transactions, subject to network bandwidth limits. Constellation/Tessera does everything in parallel. 
+The only restriction is the gas limit on the transaction. Constellation/Tessera does not have a size limit (although maybe it should be possible to set one). If anything, performing large transactions as private transactions will improve performance because most of the network only sees hash digests. In terms of performance of transferring large data blobs between geographically distributed nodes, it would be equivalent performance to PGP encrypting the file and transferring it over http/https..so very fast. If you are doing sequential transactions then of course you will have to wait for those transfers, but there is no special overhead by the payload being large if you are doing separate/concurrent transactions, subject to network bandwidth limits. Constellation/Tessera does everything in parallel.
+
+### <a name="faq4"></a>Should I include originating node in private transaction?
+No, you should not. In Quorum, including originating node's `privateFor` will result in an error. This also disallows private contracts that are visible in a single node only.
+
+### <a name="faq5"></a>Is it possible to run a Quorum node without Transaction Manager?
+It is possible to run a node without a corresponding Transaction Manager, to do this instead of a matching Tessera/Constellation node's socket configuration should be set to `PRIVATE_CONFIG=ignore ...`. The node running such configuration is not going to broadcast matching private keys (please ensure that there is no transaction manager running for it) and will be unable to participate in any private transactions.
