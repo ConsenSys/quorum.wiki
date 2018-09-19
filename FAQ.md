@@ -4,6 +4,7 @@
 * [Are there any restrictions on the transaction size for private transactions (since they are encrypted)?](#faq3)
 * [Should I include originating node in private transaction?](#faq4)
 * [Is it possible to run a Quorum node without Transaction Manager?](#faq5)
+* [Known Raft consensus node misconfiguration](#faq6)
 
 ### <a name="faq0"></a>I've ran into an issue with Quorum, where do I get support?
 There are two places Quorum engineering team monitors on an on-going basis: issues in this and related repositories and on Quorum Slack. Quorum Slack is the best place to query the community and get immediate help. Auto-inviter is available [here](https://clh7rniov2.execute-api.us-east-1.amazonaws.com/Express/).
@@ -31,3 +32,6 @@ No, you should not. In Quorum, including originating node's `privateFor` will re
 
 ### <a name="faq5"></a>Is it possible to run a Quorum node without Transaction Manager?
 It is possible to run a node without a corresponding Transaction Manager, to do this instead of a matching Tessera/Constellation node's socket configuration should be set to `PRIVATE_CONFIG=ignore ...`. The node running such configuration is not going to broadcast matching private keys (please ensure that there is no transaction manager running for it) and will be unable to participate in any private transactions.
+
+### <a name="faq6"></a>Known Raft consensus node misconfiguration
+Please see https://github.com/jpmorganchase/quorum/issues/410
