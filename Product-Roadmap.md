@@ -1,21 +1,38 @@
-## Short Term
-#### Network Management
-* Network Permissioning to be managed via Smart Contracts as opposed to node-specific config
-* Dynamic Node removal
-* Network Admin Dapp
-
+## Projections for 2018 / 2019
 #### Privacy
-* Support for private key rotation
-* Ability to extend the list of participants that can access private transactions post transaction creation
+* Organization-level privacy addressing
+* Asset Transfer with Privacy (ZKP)
+* Private Contract extensibility
+* Private State consensus (beyond exposing sync methods)
 
-#### Consensus
-* Safer 'deadlock management' when Vote Threshold is not met (currently Maker Node can break deadlock by re-voting)
-* Limitations on the number of votes a Voter or Organisation can make  
-* Dynamic Voting Threshold adjustment
+#### Permissioning
+* Support different role-types: Read vs Write nodes/accounts
+* Smart Contract-based network permissions
+* Authenticated / Protected RPC API access
+* Consensus Node Whitelisting
 
 #### Performance
-* Parallel Transaction processing
+* Performance benchmark guidelines
+* Transaction parallelization R&D
+* EVM optimizations
+* eWASM support
 
-## Medium Term
-#### Consensus
-* Pluggable consensus
+#### Resiliency
+* Transaction Manager clusters
+* Transaction Manager auto-recover of data in case of loss
+
+#### Scalability & Interoperability
+* Raft scalability enhancements
+* POA & other consensus algorithms
+* Inter-quorum asset transfers
+* Rate limiting (gas price)
+
+#### Tooling
+* One-click network deployments
+* Database adapters for better querying
+* Monitoring/Logging tools
+* Identity management tools
+
+#### Other / On-going
+* Ensure EEA Specification compliance
+* Merge upstream geth changes
