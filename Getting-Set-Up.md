@@ -43,13 +43,14 @@ Follow the installation instructions on the [Tessera project page](https://githu
 
 Your node is now operational and you may attach to it with `geth attach new-node-1/geth.ipc`
 
-### Quorum with Raft consensus
+### Quorum with Istanbul BFT consensus
 
+
+### Quorum with Clique consensus
 
 
 ### Adding privacy transaction manager
 #### Tessera
-
 
 #### Constellation
 1. Build Quorum and install a private transaction manager (constellation or tessera) as described in previous sections. Ensure that PATH contains geth, bootnode, and constellation-node. Ensure that PATH contains the binaries.
