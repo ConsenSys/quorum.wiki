@@ -1,5 +1,5 @@
-## Getting started from scratch
-### Quorum with Raft consensus
+# Getting started from scratch
+## Quorum with Raft consensus
 1. Build Quorum as described in the [[getting set up|Getting Set Up]] section. Ensure that PATH contains geth and bootnode
 2. Create a working directory which will be the base for the new node(s) and change into it
 3. Generate one or more accounts for this node using `geth --datadir new-node-1 account new` and take down the account address. A funded account may be required depending what you are trying to accomplish
@@ -12,16 +12,16 @@
 
 Your node is now operational and you may attach to it with `geth attach new-node-1/geth.ipc`
 
-### Quorum with Istanbul BFT consensus
+## Quorum with Istanbul BFT consensus
 
 
-### Quorum with Clique consensus
+## Quorum with Clique consensus
 
 
-### Adding privacy transaction manager
-#### Tessera
+# Adding privacy transaction manager
+## Tessera
 
-#### Constellation
+## Constellation
 1. Build Quorum and install a private transaction manager (constellation or tessera) as described in the [[getting set up|Getting Set Up]] section. Ensure that PATH contains geth, bootnode, and constellation-node. Ensure that PATH contains the binaries.
 2. Generate new constellation key with `constellation-node --generatekeys=new-node-1`
 3. Start your constellation node and send it into background with `constellation-node --url=https://127.0.0.1:9001/ --port=9001 --workdir=. --socket=tm.ipc --publickeys=new-node-1.pub --privatekeys=new-node-1.key --othernodes=https://127.0.0.1:9001/ >> constellation.log 2>&1 &`
