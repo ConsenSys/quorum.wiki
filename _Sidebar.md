@@ -21,7 +21,7 @@
     * Running Tests 
     * Installing Constellation
     * Installing Tessera
-    * [Getting started from scratch|From Scratch]
+    * [[Advanced setup from scratch|From Scratch]]
 3. [[Using Quorum|Using Quorum]]
     * Running Quorum
     * Developing Smart Contracts
