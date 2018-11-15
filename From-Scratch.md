@@ -3,9 +3,9 @@
 1. Build Quorum as described in the [[getting set up|Getting Set Up]] section. Ensure that PATH contains geth and bootnode
 2. Create a working directory which will be the base for the new node(s) and change into it
 3. Generate one or more accounts for this node using `geth --datadir new-node-1 account new` and take down the account address. A funded account may be required depending what you are trying to accomplish
-4. Create a genesis.json file see example [here](https://github.com/jpmorganchase/quorum-examples/blob/master/examples/7nodes/genesis.json). The `alloc` field should be pre-populated with the account you generated at previous step
+4. Create a `genesis.json` file see example [here](https://github.com/jpmorganchase/quorum-examples/blob/master/examples/7nodes/genesis.json). The `alloc` field should be pre-populated with the account you generated at previous step
 5. Generate node key `bootnode --genkey=nodekey` and copy it into datadir
-6. Execute `bootnode --nodekey=new-node-1/nodekey --writeaddress` and take note of the displayed output. This is new nodes enode id
+6. Execute `bootnode --nodekey=new-node-1/nodekey --writeaddress` and take note of the displayed output. This is the enode id of the new node
 7. Create a file called `static-nodes.json` and edit it to match this [example](https://github.com/jpmorganchase/quorum-examples/blob/master/examples/7nodes/permissioned-nodes.json). Your file should contain a single line for your node with your enode's id and the ports you are going to use for devp2p and raft. Ensure that this file is in your nodes data directory
 8. Initialize new node with `geth --datadir new-node-1 init genesis.json`
 9. Start your node and send into background with `PRIVATE_CONFIG=ignore nohup geth --datadir new-node-1 --nodiscover --verbosity 5 --networkid 31337 --raft --raftport 50000 --rpc --rpcaddr 0.0.0.0 --rpcport 22000 --rpcapi admin,db,eth,debug,miner,net,shh,txpool,personal,web3,quorum,raft --emitcheckpoints --port 21000 2>>node.log &`
