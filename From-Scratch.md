@@ -10,7 +10,7 @@
 8. Initialize new node with `geth --datadir new-node-1 init genesis.json`
 9. Start your node and send into background with `PRIVATE_CONFIG=ignore nohup geth --datadir new-node-1 --nodiscover --verbosity 5 --networkid 31337 --raft --raftport 50000 --rpc --rpcaddr 0.0.0.0 --rpcport 22000 --rpcapi admin,db,eth,debug,miner,net,shh,txpool,personal,web3,quorum,raft --emitcheckpoints --port 21000 2>>node.log &`
 
-Your node is now operational and you may attach to it with `geth attach new-node-1/geth.ipc`
+Your node is now operational and you may attach to it with `geth attach new-node-1/geth.ipc`. This configuration starts Quorum without privacy support as could be evidenced in prefix `PRIVATE_CONFIG=ignore`, please see below sections on how to enable privacy with privacy transaction managers.
 
 ## Quorum with Istanbul BFT consensus
 
@@ -20,11 +20,18 @@ Your node is now operational and you may attach to it with `geth attach new-node
 
 # Adding privacy transaction manager
 ## Tessera
+1. Build Quorum and install [Tessera](https://github.com/jpmorganchase/tessera/releases) as described in the [[getting set up|Getting Set Up]] section. Ensure that PATH contains geth and bootnode. Be aware of the location of the tessera.jar release file
+2. Generate new keys using `java -jar /path-to-tessera/tessera.jar -keygen -filename new-node-1`
+3. Create new configuration file referencing samples [here](https://github.com/jpmorganchase/tessera/wiki/Sample-configuration) and [here](https://github.com/jpmorganchase/quorum-examples/blob/master/examples/7nodes/tessera-init.sh) with newly generated keys referenced
+4. Start your tessera node and send it into background with `java -jar /path-to-tessera/tessera.jar -configfile config.json >> tessera.log 2>&1 &`
+5. Start your node and send it into background with `PRIVATE_CONFIG=tm.ipc nohup geth --datadir new-node-1 --nodiscover --verbosity 5 --networkid 31337 --raft --raftport 50000 --rpc --rpcaddr 0.0.0.0 --rpcport 22000 --rpcapi admin,db,eth,debug,miner,net,shh,txpool,personal,web3,quorum,raft --emitcheckpoints --port 21000 2>>node.log &`
+
+Your node is now operational and you may attach to it with `geth attach new-node-1/geth.ipc`. Your node is now able to send and receive private transactions, advertised public node key will be in the `new-node-1.pub` file. Tessera offers a lot of configuration flexibility, please see [Tessera wiki](https://github.com/jpmorganchase/tessera/wiki) for complete and up to date configuration options.
 
 ## Constellation
-1. Build Quorum and install a private transaction manager (constellation or tessera) as described in the [[getting set up|Getting Set Up]] section. Ensure that PATH contains geth, bootnode, and constellation-node. Ensure that PATH contains the binaries.
-2. Generate new constellation key with `constellation-node --generatekeys=new-node-1`
+1. Build Quorum and install [Constellation](https://github.com/jpmorganchase/constellation/releases) as described in the [[getting set up|Getting Set Up]] section. Ensure that PATH contains geth, bootnode, and constellation-node binaries
+2. Generate new keys with `constellation-node --generatekeys=new-node-1`
 3. Start your constellation node and send it into background with `constellation-node --url=https://127.0.0.1:9001/ --port=9001 --workdir=. --socket=tm.ipc --publickeys=new-node-1.pub --privatekeys=new-node-1.key --othernodes=https://127.0.0.1:9001/ >> constellation.log 2>&1 &`
-4. Start your node and send into background with `PRIVATE_CONFIG=tm.ipc nohup geth --datadir new-node-1 --nodiscover --verbosity 5 --networkid 31337 --raft --raftport 50000 --rpc --rpcaddr 0.0.0.0 --rpcport 22000 --rpcapi admin,db,eth,debug,miner,net,shh,txpool,personal,web3,quorum,raft --emitcheckpoints --port 21000 2>>node.log &`
+4. Start your node and send it into background with `PRIVATE_CONFIG=tm.ipc nohup geth --datadir new-node-1 --nodiscover --verbosity 5 --networkid 31337 --raft --raftport 50000 --rpc --rpcaddr 0.0.0.0 --rpcport 22000 --rpcapi admin,db,eth,debug,miner,net,shh,txpool,personal,web3,quorum,raft --emitcheckpoints --port 21000 2>>node.log &`
 
-Your node is now operational and you may attach to it with `geth attach new-node-1/geth.ipc` your node is now able to send and receive private transactions, advertised constellation node key will be in the `new-node-1.pub` file.
+Your node is now operational and you may attach to it with `geth attach new-node-1/geth.ipc`. Your node is now able to send and receive private transactions, advertised public node key will be in the `new-node-1.pub` file.
