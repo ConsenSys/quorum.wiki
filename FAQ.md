@@ -46,5 +46,5 @@ Yes! The [official docker containers](https://hub.docker.com/u/quorumengineering
 `quorumengineering/constellation:latest`
 `quorumengineering/tessera:latest`
 
-### <a name="faq7"></a>Can I mix Quorum nodes with different consensus configuration?
+### <a name="faq8"></a>Can I mix Quorum nodes with different consensus configuration?
 Unfortunately, that is not possible. Quorum nodes configured with raft will only be able to work correctly with other nodes running raft consensus. This applies to all other supported consensus algorithms.
