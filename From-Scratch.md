@@ -32,7 +32,7 @@ Your additional node is now operational and is part of the same chain as the pre
 
 # Adding privacy transaction manager
 ## Tessera
-1. Build Quorum and install [Tessera](https://github.com/jpmorganchase/tessera/releases) as described in the [[getting set up|Getting Set Up]] section. Ensure that PATH contains geth and bootnode. Be aware of the location of the tessera.jar release file
+1. Build Quorum and install [Tessera](https://github.com/jpmorganchase/tessera/releases) as described in the [[getting set up|Getting Set Up]] section. Ensure that PATH contains geth and bootnode. Be aware of the location of the `tessera.jar` release file
 2. Generate new keys using `java -jar /path-to-tessera/tessera.jar -keygen -filename new-node-1`
 3. Create new configuration file referencing samples [here](https://github.com/jpmorganchase/tessera/wiki/Sample-configuration) and [here](https://github.com/jpmorganchase/quorum-examples/blob/master/examples/7nodes/tessera-init.sh) with newly generated keys referenced. Note the name of the file or name it `config.json` as done in this example
 4. Start your tessera node and send it into background with `java -jar /path-to-tessera/tessera.jar -configfile config.json >> tessera.log 2>&1 &`
