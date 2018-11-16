@@ -6,6 +6,7 @@
 * [Is it possible to run a Quorum node without Transaction Manager?](#faq5)
 * [Known Raft consensus node misconfiguration](#faq6)
 * [Is there an official docker image for Quorum/Constellation/Tessera?](#faq7)
+* [Can I mix Quorum nodes with different consensus configuration?](#faq8)
 
 
 ### <a name="faq0"></a>I've ran into an issue with Quorum, where do I get support?
@@ -38,9 +39,12 @@ It is possible to run a node without a corresponding Transaction Manager, to do 
 ### <a name="faq6"></a>Known Raft consensus node misconfiguration
 Please see https://github.com/jpmorganchase/quorum/issues/410
 
-### <a name="faq6"></a>Is there an official docker image for Quorum/Constellation/Tessera?
+### <a name="faq7"></a>Is there an official docker image for Quorum/Constellation/Tessera?
 Yes! The [official docker containers](https://hub.docker.com/u/quorumengineering/):
 
 `quorumengineering/quorum:latest`
 `quorumengineering/constellation:latest`
 `quorumengineering/tessera:latest`
+
+### <a name="faq7"></a>Can I mix Quorum nodes with different consensus configuration?
+Unfortunately, that is not possible. Quorum nodes configured with raft will only be able to work correctly with other nodes running raft consensus. This applies to all other supported consensus algorithms.
