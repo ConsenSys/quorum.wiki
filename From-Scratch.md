@@ -12,6 +12,18 @@
 
 Your node is now operational and you may attach to it with `geth attach new-node-1/geth.ipc`. This configuration starts Quorum without privacy support as could be evidenced in prefix `PRIVATE_CONFIG=ignore`, please see below sections on [[how to enable privacy with privacy transaction managers|From-Scratch#adding-privacy-transaction-manager]].
 
+### Adding additional node
+1. Complete steps 1, 2, 5, and 6 from the previous guide
+2. Retrieve current chains `genesis.json` and `static-nodes.json`. `static-nodes.json` should be placed into new nodes data dir
+3. Initialize new node with `geth --datadir new-node-2 init genesis.json`
+4. Edit `static-nodes.json` and add new entry for the new node you are configuring (should be last)
+5. Start your node and send into background with `PRIVATE_CONFIG=ignore nohup geth --datadir new-node-2 --nodiscover --verbosity 5 --networkid 31337 --raft --raftport 50005 --rpc --rpcaddr 0.0.0.0 --rpcport 22005 --rpcapi admin,db,eth,debug,miner,net,shh,txpool,personal,web3,quorum,raft --emitcheckpoints --port 21005 2>>node.log &`
+6. Connect to an already running node of the chain and execute `raft.addPeer('enode://new-nodes-enode-address-from-step-6-of-the-above@127.0.0.1:21005?discport=0&raftport=50005')`
+7. Optional: share new `static-nodes.json` with all other chain participants
+
+Your additional node is now operational and is part of the same chain as the previously set up node.
+
+
 ## Quorum with Istanbul BFT consensus
 
 
