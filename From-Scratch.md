@@ -25,6 +25,19 @@ Your additional node is now operational and is part of the same chain as the pre
 
 
 ## Quorum with Istanbul BFT consensus
+1. Build Quorum as described in the [[getting set up|Getting Set Up]] section. Ensure that PATH contains geth and bootnode
+2. Install [istanbul-tools](https://github.com/jpmorganchase/istanbul-tools) and place `istanbul` binary into PATH
+3. Create a working directory which will be the base for the new node(s) and change into it
+4. Generate one or more accounts for this node using `geth --datadir new-node-1 account new` and take down the account address. A funded account may be required depending what you are trying to accomplish
+5. Execute `istanbul extra encode --validators 0xACCOUNT_FROM_PREVIOUS_STEP` to generate `extraData` field required in the genesis
+6. Create a `genesis.json` file see example [here](https://github.com/jpmorganchase/quorum-examples/blob/master/examples/7nodes/genesis.json). The `alloc` field must be pre-populated with the account you generated at step 4. Set `extraData` field to the contents of previous step. Istanbul additionally requires `"istanbul": { "epoch": 30000, "policy": 0 }` to be appended as last entry in the `config` section of genesis, see this [example](https://github.com/jpmorganchase/quorum-examples/blob/master/examples/7nodes/istanbul-genesis.json#L43)
+7. Generate node key `bootnode --genkey=nodekey` and copy it into datadir
+8. Execute `bootnode --nodekey=new-node-1/nodekey --writeaddress` and take note of the displayed output. This is the enode id of the new node
+9. Create a file called `static-nodes.json` and edit it to match this [example](https://github.com/jpmorganchase/quorum-examples/blob/master/examples/7nodes/permissioned-nodes.json). Your file should contain a single line for your node with your enode's id and the ports you are going to use for devp2p and raft. Ensure that this file is in your nodes data directory
+10. Initialize new node with `geth --datadir new-node-1 init genesis.json`
+11. Start your node and send into background with `PRIVATE_CONFIG=ignore nohup geth --datadir new-node-1 --nodiscover --verbosity 5 --networkid 31337 --raft --raftport 50000 --rpc --rpcaddr 0.0.0.0 --rpcport 22000 --rpcapi admin,db,eth,debug,miner,net,shh,txpool,personal,web3,quorum,raft --emitcheckpoints --port 21000 2>>node.log &`
+
+Your node is now operational and you may attach to it with `geth attach new-node-1/geth.ipc`. This configuration starts Quorum without privacy support as could be evidenced in prefix `PRIVATE_CONFIG=ignore`, please see below sections on [[how to enable privacy with privacy transaction managers|From-Scratch#adding-privacy-transaction-manager]].
 
 
 ## Quorum with Clique consensus
