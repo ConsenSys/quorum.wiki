@@ -82,3 +82,21 @@ J.P. Morgan and the Zcash team partnered to create a proof of concept (POC) impl
 This combination of Constellation/Tessera’s private contracts with ZSL’s z-contracts, allows obligations that arise from a private contract, to be settled using shielded transfers of z-tokens, while maintaining full privacy and confidentiality.
 
 For more information, see the [[ZSL|ZSL]] page of this wiki.
+
+## Network and Chain ID
+
+An Ethereum network run using a Network ID and, after [EIP-155](https://github.com/ethereum/EIPs/blob/master/EIPS/eip-155.md), a Chain ID.
+
+Before EIP-155, the names "Network ID" and "Chain ID" were used interchangeably, but after this they have separate meanings.
+
+The network ID is a property of a peer, NOT of the chain the peer is managing. A network ID can be passed in via the command line by `--networkid <id>`. It's purpose is to separate peers that are running under a different network ID. Therefore, you won't cannot or sync with anyone who is running a node with a different network ID. However, since it is trivial to change this, it is a less secure version of Quorum's `--permissioned` flag, and it only used for simple segregation.
+
+The chain ID is a property of the chain managed by the node. It is used for replay protection of transactions - prior to EIP-155, a transaction run on one chain could be copied and sent to a different chain by anyone, since the transaction is already signed.
+
+Setting the chain ID has the effect of changing one of the parameters of a transaction, namely the `V` parameter.
+As the EIP explains, the `V` parameter is set to `2*ChainID + 35/36`. For the Ethereum Foundation Mainnet, which has a chain ID of `1`, this means that all transactions have a value of either `37` or `38`.
+
+The chain ID set in the genesis configuration file, under the `config` section, and is only used when the block number is above the one set at `eip155Block`. See the [quorum-examples genesis files](https://github.com/jpmorganchase/quorum-examples/blob/master/examples/7nodes/genesis.json) for an example. It can be changed as many times as needed whilst the chain is below the `eip155Block` number and re-rerunning `geth init` - this will not delete or modify any current sync process or saved blocks!
+
+In Quorum, transactions are considered private is the `V` parameter is set to `37` or `38`, which clashes with network which have a Chain ID of `1`. For this reason, Quorum will not run using this chain ID, and will immediately quit if started with such a configuration, from version 2.1.0 onwards.
+If you are running a version prior to version 2.1.0, EIP-155 signing is not used, thus a chain ID of `1` was allowed; you will need to change this using `geth init` before running an updated version.
