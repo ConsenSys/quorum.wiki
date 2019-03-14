@@ -28,7 +28,7 @@ Your additional node is now operational and is part of the same chain as the pre
 1. Build Quorum as described in the [[getting set up|Getting Set Up]] section. Ensure that PATH contains geth and bootnode
 2. Install [istanbul-tools](https://github.com/jpmorganchase/istanbul-tools) and place `istanbul` binary into PATH
 3. Create a working directory which will be the base for the new node(s) and change into it
-4. Execute `istanbul setup --num 1 --nodes --quorum --save --verbose`. This will generate several items of interest: `static-nodes.json`, `genesis.json`, and nodekeys for the generated nodes which will sit in numbered directory
+4. Execute `istanbul setup --num 1 --nodes --quorum --save --verbose`. This will generate several items of interest: `static-nodes.json`, `genesis.json`, and nodekeys for the generated nodes which will sit in numbered directory. **Note:** these files need to be distributed to every node your are configuring. Set the number of initial nodes by changing the `--num X` argument.
 5. Create a data dir for your node and move `static-nodes.json` and `nodekey` files (from the numbered folder which should be `0`) into it
 6. Generate one or more accounts for this node using `geth --datadir new-node-1 account new` and take down the account address. A funded account may be required depending what you are trying to accomplish
 7. Edit `genesis.json` file and update `alloc` field with the account you generated at previous step
