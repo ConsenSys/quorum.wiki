@@ -100,3 +100,15 @@ The chain ID set in the genesis configuration file, under the `config` section, 
 
 In Quorum, transactions are considered private is the `V` parameter is set to `37` or `38`, which clashes with network which have a Chain ID of `1`. For this reason, Quorum will not run using this chain ID, and will immediately quit if started with such a configuration, from version 2.1.0 onwards.
 If you are running a version prior to version 2.1.0, EIP-155 signing is not used, thus a chain ID of `1` was allowed; you will need to change this using `geth init` before running an updated version.
+
+## Configurable transaction size:
+
+Quorum allows operators of blockchains to increase maximum transaction size of accepted transactions via genesis block. Quorum default is currently increased to 64kb from 32kb Ethereum default transaction size and with the option to be configurable up to 128kb. To enable this configuration, edit genesis config section to add `txnSizeLimit` like the following example
+```
+  "config": {
+    "chainId": 10,
+    "isQuorum":true.
+    ...
+    "txnSizeLimit": 128
+  }
+```
