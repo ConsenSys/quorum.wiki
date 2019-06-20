@@ -5,7 +5,7 @@ Quorum uses standard [Solidity](https://solidity.readthedocs.io/en/develop/) for
 
 In order to make a Transaction/Smart Contract viewable and executable by all participants on a given Quorum network, simply send an Ethereum Transaction to the network ( leaving the `to` param empty if you want the Transaction to create a Contract).
 
-See the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
+See the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/Getting%20Started/api.md) page for details on the `sendTransaction` call, which includes some modifications to the standard Ethereum call.
 
 > NOTE: Please see the Contract Design Considerations sections below for important points on creating Quorum contracts
 
@@ -73,7 +73,7 @@ Removing existing connected nodes from the _permissioned-nodes.json_ file will n
 > Note: Allowing for dynamic node removal is on the [[Product Roadmap|Product Roadmap]].
 
 ## Quorum API
-Please see the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/api.md) page for details.
+Please see the [Quorum API](https://github.com/jpmorganchase/quorum/blob/master/docs/Getting%20Started/api.md) page for details.
 
 ## Using ZSL
 
