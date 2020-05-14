@@ -10,11 +10,7 @@
         * Processing Transactions
     * [[Quorum Consensus|Quorum Consensus]]
         * Raft-based Consensus
-        * Istanbul BFT Consensus
-    * [[Security & Network Permissioning|Security]]  
-        * Network Permissioning
-        * Enclave Encryption Technique
-        * Private Key Storage Algorithm  
+        * Istanbul BFT Consensus 
 2. [[Getting Set Up|Getting Set Up]]  
     * Setup Overview & Quickstart
     * Building Quorum Node From Source
