@@ -1,6 +1,6 @@
 # Welcome to the Consensys GoQuorum wiki!
 
-Quorum is now branded as GoQuorum and is part of a wider project called ConsenSys Quorum.
+JPM Quorum Go client is now branded as GoQuorum and is part of a wider project called ConsenSys Quorum.
 
 [Read more about the changes since the acquisition from JPM, and the opportunities for businesses and enterprises](https://consensys.net/quorum/faq).
 
